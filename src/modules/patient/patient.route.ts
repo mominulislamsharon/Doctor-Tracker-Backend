@@ -18,4 +18,10 @@ router.get(
   PatientController.getAllPatients,
 );
 
+router.get(
+  "/:id",
+  validateRequest(PatientValidation.getSinglePatientValidationSchema),
+  PatientController.getSinglePatient,
+);
+
 export default router;

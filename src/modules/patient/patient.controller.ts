@@ -23,7 +23,20 @@ const getAllPatients = catchAsync(async (req: Request, res: Response) => {
   });
 });
 
+const getSinglePatient = catchAsync(async (req: Request, res: Response) => {
+  const result = await PatientServices.getSinglePatientService(
+    req.params.id as string,
+  );
+
+  res.status(200).json({
+    success: true,
+    message: "Patient retrieved successfully",
+    data: result,
+  });
+});
+
 export const PatientController = {
   createPatient,
   getAllPatients,
+  getSinglePatient,
 };

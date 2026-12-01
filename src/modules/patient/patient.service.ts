@@ -15,8 +15,6 @@ const createPatientService = async (payload: IPatient) => {
   return result;
 };
 
-
-
 const getAllPatientsService = async (query: any) => {
   const { page = 1, limit = 10, search, condition, dateFrom, dateTo } = query;
 
@@ -71,8 +69,21 @@ const getAllPatientsService = async (query: any) => {
   };
 };
 
+const getSinglePatientService = async (id: string) => {
+  const result = await Patient.findById(id).populate(
+    "doctor",
+    "name specialization hospital",
+  );
+
+  if (!result) {
+    throw new AppError("Patient not found", 404);
+  }
+
+  return result;
+};
 
 export const PatientServices = {
   createPatientService,
   getAllPatientsService,
+  getSinglePatientService,
 };

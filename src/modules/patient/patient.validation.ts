@@ -22,7 +22,14 @@ const getAllPatientsValidationSchema = z.object({
   }),
 });
 
+const getSinglePatientValidationSchema = z.object({
+  params: z.object({
+    id: z.string().regex(/^[0-9a-fA-F]{24}$/, "Invalid patient ID"),
+  }),
+});
+
 export const PatientValidation = {
   createPatientValidationSchema,
   getAllPatientsValidationSchema,
+  getSinglePatientValidationSchema,
 };
