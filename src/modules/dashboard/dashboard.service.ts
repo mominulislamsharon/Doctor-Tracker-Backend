@@ -35,7 +35,29 @@ const getDoctorStatisticsService = async () => {
   return result;
 };
 
+const getDateStatisticsService = async () => {
+  const result = await Patient.aggregate([
+    {
+      $group: {
+        _id: {
+          $dateToString: {
+            format: "%Y-%m-%d",
+            date: "$createdAt",
+          },
+        },
+        totalPatients: { $sum: 1 },
+      },
+    },
+    {
+      $sort: { _id: 1 },
+    },
+  ]);
+
+  return result;
+};
+
 export const DashboardServices = {
   getDashboardSummeryService,
   getDoctorStatisticsService,
+  getDateStatisticsService
 };

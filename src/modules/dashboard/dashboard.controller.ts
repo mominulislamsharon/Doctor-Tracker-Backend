@@ -22,7 +22,18 @@ const getDoctorStatistics = catchAsync(async (req: Request, res: Response) => {
   });
 });
 
+const getDateStatistics = catchAsync(async (req: Request, res: Response) => {
+  const result = await DashboardServices.getDateStatisticsService();
+
+  res.status(200).json({
+    success: true,
+    message: "Date statistics retrieved successfully",
+    data: result,
+  });
+});
+
 export const DashboardControllers = {
   getDashboardSummary,
   getDoctorStatistics,
+  getDateStatistics,
 };
