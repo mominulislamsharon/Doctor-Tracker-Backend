@@ -28,8 +28,26 @@ const getSinglePatientValidationSchema = z.object({
   }),
 });
 
+const updatePatientValidationSchema = z.object({
+  body: z.object({
+    name: z.string().min(2).optional(),
+    age: z.number().min(1).max(80).optional(),
+    gender: z.enum(["Male", "Female", "Other"]).optional(),
+    phone: z.string().min(5).optional(),
+    condition: z.string().min(2).optional(),
+    doctor: z
+      .string()
+      .regex(/^[0-9a-fA-F]{24}$/, "Invalid doctor ID")
+      .optional(),
+  }),
+  params: z.object({
+    id: z.string().regex(/^[0-9a-fA-F]{24}$/, "Invalid patient ID"),
+  }),
+});
+
 export const PatientValidation = {
   createPatientValidationSchema,
   getAllPatientsValidationSchema,
   getSinglePatientValidationSchema,
+  updatePatientValidationSchema,
 };

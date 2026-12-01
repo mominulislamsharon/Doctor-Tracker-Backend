@@ -24,4 +24,10 @@ router.get(
   PatientController.getSinglePatient,
 );
 
+router.patch(
+  "/:id",
+  validateRequest(PatientValidation.updatePatientValidationSchema),
+  PatientController.updatePatient,
+);
+
 export default router;

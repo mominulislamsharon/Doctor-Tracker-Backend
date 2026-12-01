@@ -35,8 +35,22 @@ const getSinglePatient = catchAsync(async (req: Request, res: Response) => {
   });
 });
 
+const updatePatient = catchAsync(async (req: Request, res: Response) => {
+  const result = await PatientServices.updatePatientService(
+    req.params.id as string,
+    req.body,
+  );
+
+  res.status(200).json({
+    success: true,
+    message: "Patient updated successfully",
+    data: result,
+  });
+});
+
 export const PatientController = {
   createPatient,
   getAllPatients,
   getSinglePatient,
+  updatePatient,
 };

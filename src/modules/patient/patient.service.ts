@@ -82,8 +82,32 @@ const getSinglePatientService = async (id: string) => {
   return result;
 };
 
+const updatePatientService = async (id: string, payload: Partial<IPatient>) => {
+  const patientExists = await Patient.findById(id);
+
+  if (!patientExists) {
+    throw new AppError("Patient not found", 404);
+  }
+
+  if (payload.doctor) {
+    const doctorExists = await Doctor.findById(payload.doctor);
+
+    if (!doctorExists) {
+      throw new AppError("Doctor not found", 404);
+    }
+  }
+
+  const result = await Patient.findByIdAndUpdate(id, payload, {
+    new: true,
+    runValidators: true,
+  }).populate("doctor", "name specialization hospital");
+
+  return result;
+};
+
 export const PatientServices = {
   createPatientService,
   getAllPatientsService,
   getSinglePatientService,
+  updatePatientService,
 };
