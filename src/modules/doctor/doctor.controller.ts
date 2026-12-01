@@ -41,8 +41,22 @@ const getDoctorById = catchAsync(async (req: Request, res: Response) => {
     data: result,
   });
 });
+
+const updateDoctor = catchAsync(async (req: Request, res: Response) => {
+  const result = await doctorService.updateDoctorService(
+    req.params.id as string,
+    req.body,
+  );
+  res.status(200).json({
+    success: true,
+    message: "Doctor updated successfully",
+    data: result,
+  });
+});
+
 export default {
   createDoctor,
   getAllDoctors,
   getDoctorById,
+  updateDoctor,
 };

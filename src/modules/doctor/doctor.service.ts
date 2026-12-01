@@ -90,8 +90,35 @@ const getDoctorByIdService = async (id: string) => {
   return result;
 };
 
+const updateDoctorService = async (id: string, payload: Partial<IDoctor>) => {
+  const existingDoctor = await Doctor.findById(id);
+
+  if (!existingDoctor) {
+    throw new AppError("Doctor not found", 404);
+  }
+
+  if (payload.email) {
+    const emailExists = await Doctor.findOne({
+      email: payload.email,
+      _id: { $ne: id },
+    });
+
+    if (emailExists) {
+      throw new AppError("Doctor with this email already exists", 409);
+    }
+  }
+
+  const result = await Doctor.findByIdAndUpdate(id, payload, {
+    new: true,
+    runValidators: true,
+  });
+
+  return result;
+};
+
 export default {
   createDoctorService,
   getAllDoctorsService,
   getDoctorByIdService,
+  updateDoctorService,
 };

@@ -36,3 +36,25 @@ export const getDoctorByIdValidationSchema = z.object({
     id: z.string().regex(/^[0-9a-fA-F]{24}$/, "Invalid doctor ID"),
   }),
 });
+
+export const updateDoctorValidationSchema = z.object({
+  params: z.object({
+    id: z.string().regex(/^[0-9a-fA-F]{24}$/, "Invalid doctor ID"),
+  }),
+  body: z
+    .object({
+      name: z.string().trim().min(2).optional(),
+
+      specialization: z.string().trim().min(2).optional(),
+
+      hospital: z.string().trim().min(2).optional(),
+
+      phone: z.string().trim().min(5).optional(),
+
+      email: z.string().trim().email().optional(),
+    })
+    .refine(
+      (data) => Object.keys(data).length > 0,
+      "At least one field must be provided to update the doctor",
+    ),
+});

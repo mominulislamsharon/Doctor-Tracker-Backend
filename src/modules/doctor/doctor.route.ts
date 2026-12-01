@@ -4,6 +4,7 @@ import {
   createDoctorValidationSchema,
   getAllDoctorsValidationSchema,
   getDoctorByIdValidationSchema,
+  updateDoctorValidationSchema,
 } from "./doctor.validation";
 import validateRequest from "../../middlewares/validationRequest";
 
@@ -26,5 +27,11 @@ router.get(
   validateRequest(getDoctorByIdValidationSchema),
   doctorController.getDoctorById,
 );
+
+router.patch(
+  "/:id",
+  validateRequest(updateDoctorValidationSchema),
+  doctorController.updateDoctor,
+)
 
 export default router;
