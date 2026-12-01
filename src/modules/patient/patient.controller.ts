@@ -48,9 +48,22 @@ const updatePatient = catchAsync(async (req: Request, res: Response) => {
   });
 });
 
+const deletPatient = catchAsync(async (req: Request, res: Response) => {
+  const result = await PatientServices.deletePatientService(
+    req.params.id as string,
+  );
+
+  res.status(200).json({
+    success: true,
+    message: "Patient deleted successfully",
+    data: result,
+  });
+});
+
 export const PatientController = {
   createPatient,
   getAllPatients,
   getSinglePatient,
   updatePatient,
+  deletPatient,
 };

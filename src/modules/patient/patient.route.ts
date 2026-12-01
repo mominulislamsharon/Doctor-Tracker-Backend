@@ -30,4 +30,10 @@ router.patch(
   PatientController.updatePatient,
 );
 
+router.delete(
+  "/:id",
+  validateRequest(PatientValidation.getSinglePatientValidationSchema),
+  PatientController.deletPatient,
+);
+
 export default router;
