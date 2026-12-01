@@ -7,9 +7,13 @@ const validateRequest = (schema: z.ZodType<any>) => {
     try {
       const validatedData = schema.parse({
         body: req.body,
+        query: req.query,
+        params: req.params,
       });
 
-      req.body = validatedData.body;
+      if (validatedData.body) {
+        req.body = validatedData.body;
+      }
 
       next();
     } catch (error) {

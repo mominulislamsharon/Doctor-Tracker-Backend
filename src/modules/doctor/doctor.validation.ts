@@ -13,3 +13,20 @@ export const createDoctorValidationSchema = z.object({
     email: z.string().trim().email("Please provide a valid email"),
   }),
 });
+
+export const getAllDoctorsValidationSchema = z.object({
+  query: z.object({
+    page: z.string().regex(/^\d+$/).optional(),
+    limit: z.string().regex(/^\d+$/).optional(),
+    search: z.string().optional(),
+    specialization: z.string().optional(),
+    dateFrom: z
+      .string()
+      .regex(/^\d{4}-\d{2}-\d{2}$/)
+      .optional(),
+    dateTo: z
+      .string()
+      .regex(/^\d{4}-\d{2}-\d{2}$/)
+      .optional(),
+  }),
+});

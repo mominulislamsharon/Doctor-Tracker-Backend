@@ -12,6 +12,25 @@ const createDoctor = catchAsync(async (req: Request, res: Response) => {
   });
 });
 
+const getAllDoctors = catchAsync(async (req: Request, res: Response) => {
+  const result = await doctorService.getAllDoctorsService({
+    page: Number(req.query.page) || 1,
+    limit: Number(req.query.limit) || 10,
+    search: req.query.search as string,
+    specialization: req.query.specialization as string,
+    dateFrom: req.query.dateFrom as string,
+    dateTo: req.query.dateTo as string,
+  });
+
+  res.status(200).json({
+    success: true,
+    message: "Doctors retrieved successfully",
+    meta: result.meta,
+    data: result.data,
+  });
+});
+
 export default {
   createDoctor,
+  getAllDoctors,
 };
