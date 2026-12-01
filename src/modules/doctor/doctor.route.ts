@@ -5,6 +5,7 @@ import {
   deleteDoctorValidationSchema,
   getAllDoctorsValidationSchema,
   getDoctorByIdValidationSchema,
+  getDoctorPatientsValidationSchema,
   updateDoctorValidationSchema,
 } from "./doctor.validation";
 
@@ -40,6 +41,12 @@ router.delete(
   "/:id",
   validateRequest(deleteDoctorValidationSchema),
   doctorController.deleteDoctor,
+);
+
+router.get(
+  "/:id/patients",
+  validateRequest(getDoctorPatientsValidationSchema),
+  doctorController.getDoctorPatients,
 );
 
 export default router;

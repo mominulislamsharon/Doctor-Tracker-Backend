@@ -66,10 +66,25 @@ const deleteDoctor = catchAsync(async (req: Request, res: Response) => {
   });
 });
 
+const getDoctorPatients = catchAsync(async (req: Request, res: Response) => {
+  const result = await doctorService.getDoctorPatientsService(
+    req.params.id as string,
+    req.query,
+  );
+
+  res.status(200).json({
+    success: true,
+    message: "Doctor's patients retrieved successfully",
+    meta: result.meta,
+    data: result.data,
+  });
+});
+
 export default {
   createDoctor,
   getAllDoctors,
   getDoctorById,
   updateDoctor,
   deleteDoctor,
+  getDoctorPatients,
 };

@@ -64,3 +64,13 @@ export const deleteDoctorValidationSchema = z.object({
     id: z.string().regex(/^[0-9a-fA-F]{24}$/, "Invalid doctor ID"),
   }),
 });
+
+export const getDoctorPatientsValidationSchema = z.object({
+  params: z.object({
+    id: z.string().regex(/^[0-9a-fA-F]{24}$/, "Invalid doctor ID"),
+  }),
+  query: z.object({
+    page: z.coerce.number().int().min(1).optional(),
+    limit: z.coerce.number().int().min(1).max(100).optional(),
+  }),
+});

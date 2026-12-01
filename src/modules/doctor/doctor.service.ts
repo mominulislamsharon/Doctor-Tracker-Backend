@@ -1,6 +1,7 @@
 import Doctor from "./doctor.model";
 import { IDoctor } from "./doctor.interface";
 import AppError from "../../utils/appError";
+import Patient from "../patient/patient.model";
 
 const createDoctorService = async (payload: IDoctor) => {
   const existingDoctor = await Doctor.findOne({
@@ -126,10 +127,41 @@ const deleteDoctorService = async (id: string) => {
   return result;
 };
 
+const getDoctorPatientsService = async (id: string, query: any) => {
+  const doctorExists = await Doctor.findById(id);
+
+  if (!doctorExists) {
+    throw new AppError("Doctor not found", 404);
+  }
+
+  const page = Number(query.page) || 1;
+  const limit = Number(query.limit) || 10;
+  const skip = (page - 1) * limit;
+
+  const [patients, totalPatients] = await Promise.all([
+    Patient.find({ doctor: id })
+      .sort({ createdAt: -1 })
+      .skip(skip)
+      .limit(limit),
+
+    Patient.countDocuments({ doctor: id }),
+  ]);
+  return {
+    meta: {
+      page,
+      limit,
+      totalPatients,
+      totalPages: Math.ceil(totalPatients / limit),
+    },
+    data: patients,
+  };
+};
+
 export default {
   createDoctorService,
   getAllDoctorsService,
   getDoctorByIdService,
   updateDoctorService,
   deleteDoctorService,
+  getDoctorPatientsService,
 };
