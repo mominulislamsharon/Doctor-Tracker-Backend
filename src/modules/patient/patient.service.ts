@@ -15,6 +15,64 @@ const createPatientService = async (payload: IPatient) => {
   return result;
 };
 
+
+
+const getAllPatientsService = async (query: any) => {
+  const { page = 1, limit = 10, search, condition, dateFrom, dateTo } = query;
+
+  const skip = (page - 1) * limit;
+
+  const filter: any = {};
+
+  if (search) {
+    filter.$or = [
+      { name: { $regex: search, $options: "i" } },
+      { phone: { $regex: search, $options: "i" } },
+      { condition: { $regex: search, $options: "i" } },
+    ];
+  }
+
+  if (condition) {
+    filter.condition = { $regex: condition, $options: "i" };
+  }
+
+  if (dateFrom || dateTo) {
+    filter.createdAt = {};
+
+    if (dateFrom) {
+      filter.createdAt.$gte = new Date(dateFrom);
+    }
+
+    if (dateTo) {
+      const endDate = new Date(dateTo);
+      endDate.setHours(23, 59, 59, 999);
+      filter.createdAt.$lte = endDate;
+    }
+  }
+
+  const [patients, totalPatients] = await Promise.all([
+    Patient.find(filter)
+      .populate("doctor", "name specialization hospital")
+      .sort({ createdAt: -1 })
+      .skip(skip)
+      .limit(limit),
+
+    Patient.countDocuments(filter),
+  ]);
+
+  return {
+    meta: {
+      page,
+      limit,
+      totalPatients,
+      totalPages: Math.ceil(totalPatients / limit),
+    },
+    data: patients,
+  };
+};
+
+
 export const PatientServices = {
   createPatientService,
+  getAllPatientsService,
 };

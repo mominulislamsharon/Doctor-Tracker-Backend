@@ -12,4 +12,10 @@ router.post(
   PatientController.createPatient,
 );
 
+router.get(
+  "/",
+  validateRequest(PatientValidation.getAllPatientsValidationSchema),
+  PatientController.getAllPatients,
+);
+
 export default router;
