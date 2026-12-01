@@ -1,0 +1,17 @@
+import { Request, Response } from "express";
+import catchAsync from "../../utils/catchAsync";
+import doctorService from "./doctor.service";
+
+const createDoctor = catchAsync(async (req: Request, res: Response) => {
+  const result = await doctorService.createDoctorService(req.body);
+
+  res.status(201).json({
+    success: true,
+    message: "Doctor created successfully",
+    data: result,
+  });
+});
+
+export default {
+  createDoctor,
+};

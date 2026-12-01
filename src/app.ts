@@ -2,6 +2,7 @@ import express from "express";
 import cors from "cors";
 import notFound from "./middlewares/notfound";
 import globalErrorHandler from "./middlewares/globalErrorHandler";
+import doctorRouter from "./modules/doctor/doctor.route";
 
 const app = express();
 
@@ -14,6 +15,9 @@ app.get("/", (req, res) => {
     message: "Doctor Tracker API is running!",
   });
 });
+
+// Routes
+app.use("/api/doctors", doctorRouter);
 
 app.use(notFound);
 
