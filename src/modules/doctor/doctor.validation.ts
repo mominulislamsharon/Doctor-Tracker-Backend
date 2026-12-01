@@ -58,3 +58,9 @@ export const updateDoctorValidationSchema = z.object({
       "At least one field must be provided to update the doctor",
     ),
 });
+
+export const deleteDoctorValidationSchema = z.object({
+  params: z.object({
+    id: z.string().regex(/^[0-9a-fA-F]{24}$/, "Invalid doctor ID"),
+  }),
+});

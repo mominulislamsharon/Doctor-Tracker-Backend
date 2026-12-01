@@ -54,9 +54,22 @@ const updateDoctor = catchAsync(async (req: Request, res: Response) => {
   });
 });
 
+const deleteDoctor = catchAsync(async (req: Request, res: Response) => {
+  const result = await doctorService.deleteDoctorService(
+    req.params.id as string,
+  );
+
+  res.status(200).json({
+    success: true,
+    message: "Doctor deleted successfully",
+    data: result,
+  });
+});
+
 export default {
   createDoctor,
   getAllDoctors,
   getDoctorById,
   updateDoctor,
+  deleteDoctor,
 };

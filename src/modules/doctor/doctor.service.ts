@@ -116,9 +116,20 @@ const updateDoctorService = async (id: string, payload: Partial<IDoctor>) => {
   return result;
 };
 
+const deleteDoctorService = async (id: string) => {
+  const result = await Doctor.findByIdAndDelete(id);
+
+  if (!result) {
+    throw new AppError("Doctor not found", 404);
+  }
+
+  return result;
+};
+
 export default {
   createDoctorService,
   getAllDoctorsService,
   getDoctorByIdService,
   updateDoctorService,
+  deleteDoctorService,
 };
