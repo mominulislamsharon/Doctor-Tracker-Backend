@@ -80,7 +80,18 @@ const getAllDoctorsService = async (query: {
   };
 };
 
+const getDoctorByIdService = async (id: string) => {
+  const result = await Doctor.findById(id);
+
+  if (!result) {
+    throw new AppError("Doctor not found", 404);
+  }
+
+  return result;
+};
+
 export default {
   createDoctorService,
   getAllDoctorsService,
+  getDoctorByIdService,
 };

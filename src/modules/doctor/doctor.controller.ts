@@ -30,7 +30,19 @@ const getAllDoctors = catchAsync(async (req: Request, res: Response) => {
   });
 });
 
+const getDoctorById = catchAsync(async (req: Request, res: Response) => {
+  const result = await doctorService.getDoctorByIdService(
+    req.params.id as string,
+  );
+
+  res.status(200).json({
+    success: true,
+    message: "Doctor retrieved successfully",
+    data: result,
+  });
+});
 export default {
   createDoctor,
   getAllDoctors,
+  getDoctorById,
 };

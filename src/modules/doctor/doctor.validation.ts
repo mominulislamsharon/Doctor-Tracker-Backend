@@ -30,3 +30,9 @@ export const getAllDoctorsValidationSchema = z.object({
       .optional(),
   }),
 });
+
+export const getDoctorByIdValidationSchema = z.object({
+  params: z.object({
+    id: z.string().regex(/^[0-9a-fA-F]{24}$/, "Invalid doctor ID"),
+  }),
+});
