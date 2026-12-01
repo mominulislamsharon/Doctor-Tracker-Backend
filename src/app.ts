@@ -6,6 +6,7 @@ import doctorRouter from "./modules/doctor/doctor.route";
 import patientRouter from "./modules/patient/patient.route";
 import dashboardRouter from "./modules/dashboard/dashboard.route";
 import authRouter from "./modules/auth/auth.route";
+import authenticateAdmin from "./middlewares/auth";
 
 const app = express();
 
@@ -20,13 +21,13 @@ app.get("/", (req, res) => {
 });
 
 // Routes Doctors
-app.use("/api/doctors", doctorRouter);
+app.use("/api/doctors", authenticateAdmin, doctorRouter);
 
 // Routes Patients
-app.use("/api/patients", patientRouter);
+app.use("/api/patients", authenticateAdmin, patientRouter);
 
 //dashboard
-app.use("/api/dashboard", dashboardRouter);
+app.use("/api/dashboard", authenticateAdmin, dashboardRouter);
 
 // admin route
 app.use("/api/auth", authRouter);
