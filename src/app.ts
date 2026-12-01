@@ -3,6 +3,7 @@ import cors from "cors";
 import notFound from "./middlewares/notfound";
 import globalErrorHandler from "./middlewares/globalErrorHandler";
 import doctorRouter from "./modules/doctor/doctor.route";
+import patientRouter from "./modules/patient/patient.route";
 
 const app = express();
 
@@ -16,8 +17,11 @@ app.get("/", (req, res) => {
   });
 });
 
-// Routes
+// Routes Doctors
 app.use("/api/doctors", doctorRouter);
+
+// Routes Patients
+app.use("/api/patients", patientRouter);
 
 app.use(notFound);
 
