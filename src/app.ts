@@ -5,6 +5,7 @@ import globalErrorHandler from "./middlewares/globalErrorHandler";
 import doctorRouter from "./modules/doctor/doctor.route";
 import patientRouter from "./modules/patient/patient.route";
 import dashboardRouter from "./modules/dashboard/dashboard.route";
+import authRouter from "./modules/auth/auth.route";
 
 const app = express();
 
@@ -26,6 +27,9 @@ app.use("/api/patients", patientRouter);
 
 //dashboard
 app.use("/api/dashboard", dashboardRouter);
+
+// admin route
+app.use("/api/auth", authRouter);
 
 app.use(notFound);
 
