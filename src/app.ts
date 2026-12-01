@@ -4,6 +4,7 @@ import notFound from "./middlewares/notfound";
 import globalErrorHandler from "./middlewares/globalErrorHandler";
 import doctorRouter from "./modules/doctor/doctor.route";
 import patientRouter from "./modules/patient/patient.route";
+import dashboardRouter from "./modules/dashboard/dashboard.route";
 
 const app = express();
 
@@ -22,6 +23,9 @@ app.use("/api/doctors", doctorRouter);
 
 // Routes Patients
 app.use("/api/patients", patientRouter);
+
+//dashboard
+app.use("/api/dashboard", dashboardRouter);
 
 app.use(notFound);
 
