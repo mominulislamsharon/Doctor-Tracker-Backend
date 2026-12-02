@@ -118,11 +118,24 @@ const updateDoctorService = async (id: string, payload: Partial<IDoctor>) => {
 };
 
 const deleteDoctorService = async (id: string) => {
-  const result = await Doctor.findByIdAndDelete(id);
+  const doctor = await Doctor.findById(id);
 
-  if (!result) {
+  if (!doctor) {
     throw new AppError("Doctor not found", 404);
   }
+
+  const totalPatients = await Patient.countDocuments({
+    doctor: id,
+  });
+
+  if (totalPatients > 0) {
+    throw new AppError(
+      "Cannot delete this doctor because patients are assigned to this doctor",
+      409,
+    );
+  }
+
+  const result = await Doctor.findByIdAndDelete(id);
 
   return result;
 };
